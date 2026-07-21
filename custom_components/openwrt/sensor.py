@@ -63,7 +63,7 @@ class OPENWRTSensor(CoordinatorEntity):
     @property
     def state(self):
         """Return the state."""
-        return self.coordinator.data[self.kind]
+        return self.coordinator.data.get(self.kind)
 
     @property
     def icon(self):
