@@ -20,7 +20,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     api = OpenWrtApi(
         host=entry.data[CONF_HOST],
         username=entry.data[CONF_USERNAME],
-        password=entry.data[CONF_PASSWORD],
+        password=entry.data.get(CONF_PASSWORD) or entry.data.get("passwd", ""),
         session=session
     )
 
