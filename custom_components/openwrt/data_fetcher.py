@@ -316,7 +316,7 @@ class DataFetcher:
         openwrtinfo = {}
         resdata = resdata.replace("\n","").replace("\r","")
         try:
-            openwrtinfo["sw_version"] = re.findall(r"内核版本</td><td>(.+?)</td>", str(resdata))
+            openwrtinfo["sw_version"] = re.findall(r"内核版本</td><td>(.+?)</td>", str(resdata))[0]
         except Exception:
             openwrtinfo["sw_version"] = ""
         try:
@@ -324,7 +324,7 @@ class DataFetcher:
         except Exception:
             openwrtinfo["device_name"] = "Openwrt"
         try:
-            openwrtinfo["model"] = re.findall(r"固件版本</td><td>(.+?)</td>", resdata)
+            openwrtinfo["model"] = re.findall(r"固件版本</td><td>(.+?)</td>", resdata)[0]
         except Exception:
             openwrtinfo["model"] = ""
 
